@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: copy.seo.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#f8f4ea",
+    background_color: "#f8f5ed",
     theme_color: "#10100f",
     icons: [192, 512].map((size) => ({
       src: "/icon-" + size + ".png",

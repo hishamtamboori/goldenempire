@@ -1,0 +1,65 @@
+/* Golden Empire design tokens. Colours live here only. */
+:root {
+  --ink: #171612;
+  --paper: #f8f5ed;
+  --gold: #d9b76f;
+  --bronze: #805e26;
+  --line: #d7cdb9;
+  --color-ink: #10100f;
+  --color-ivory: #f8f5ed;
+  --color-gold: #c9a64e;
+  --hero-base: #141311;
+  --editorial-dark: #191815;
+  --closing-band: #222018;
+  --scrim: #100d09;
+  --gold-gradient: linear-gradient(135deg, #8c6a2f 0%, #d4af37 45%, #f3e3b5 55%, #b8913f 100%);
+  --glow: color-mix(in srgb, var(--color-gold) 18%, transparent);
+
+  /* Semantic roles on light (ivory) surfaces. */
+  color-scheme: light;
+  --bg: var(--paper);
+  --surface: color-mix(in srgb, var(--line) 35%, var(--paper));
+  --raised: color-mix(in srgb, white 55%, var(--paper));
+  --text: var(--ink);
+  --muted: #655e52;
+  --accent: var(--bronze);
+  --accent-strong: color-mix(in srgb, var(--bronze) 75%, var(--ink));
+  --accent-soft: var(--bronze);
+  --hairline: var(--line);
+  --heading-fill: linear-gradient(var(--ink), var(--ink));
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 250ms;
+  --slow: 900ms;
+
+  --gutter: clamp(1.25rem, 5.8vw, 7rem);
+  --header-h: clamp(72px, 6vw, 92px);
+  --space-section: clamp(4rem, 8vw, 8rem);
+
+  /* Modular type scale (1.25), fluid between 360px and 1440px. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-lg: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-xl: clamp(2.4rem, 1.7rem + 2.8vw, 4.4rem);
+  --text-2xl: clamp(3rem, 1.9rem + 4.4vw, 6rem);
+}
+
+/* Dark surfaces: header, footer, hero and editorial banners only. */
+.header, footer, .hero, .story-section, .editorial-intro, .closing, .float-button {
+  color-scheme: dark;
+  --text: var(--color-ivory);
+  --muted: color-mix(in srgb, var(--color-ivory) 66%, var(--color-ink));
+  --accent: var(--gold);
+  --accent-strong: color-mix(in srgb, var(--gold) 65%, var(--color-ivory));
+  --accent-soft: color-mix(in srgb, var(--gold) 55%, var(--color-ivory));
+  --hairline: color-mix(in srgb, var(--gold) 30%, transparent);
+  --heading-fill: var(--gold-gradient);
+  --surface: color-mix(in srgb, var(--color-ivory) 3%, var(--bg));
+  --raised: color-mix(in srgb, var(--color-ivory) 7%, var(--bg));
+  color: var(--text);
+}
+.header, footer, .float-button { --bg: var(--color-ink); }
+.hero { --bg: var(--hero-base); }
+.story-section, .editorial-intro { --bg: var(--editorial-dark); }
+.closing { --bg: var(--closing-band); }

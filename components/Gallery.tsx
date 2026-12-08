@@ -7,7 +7,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
   const [active, setActive] = useState(0);
   return (
     <div className="gallery" aria-label={copy.product.gallery}>
-      <div className="gallery-main">
+      <div className="gallery-main skeleton">
         <Photograph
           photo={photos[active]}
           sizes="(max-width: 700px) 100vw, 50vw"

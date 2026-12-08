@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { products } from "@/data/products";
 import { brands, categories, copy, occasions, purities } from "@/data/content";
@@ -31,6 +32,19 @@ export function Catalogue() {
     else url.searchParams.delete("category");
     window.history.pushState(null, "", url);
   }
+  // FLIP the grid between brand/category selections where the browser supports it.
+  function transition(update: () => void) {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      update();
+    // A newer selection skips the running animation; that rejection is expected.
+    else
+      document
+        .startViewTransition(() => flushSync(update))
+        .ready.catch(() => {});
+  }
   function selectBrand(value: string) {
     const nextCategory =
       value &&
@@ -38,20 +52,24 @@ export function Catalogue() {
       !products.some((p) => p.brand === value && p.category === category)
         ? ""
         : category;
-    setBrand(value);
-    setCategory(nextCategory);
+    transition(() => {
+      setBrand(value);
+      setCategory(nextCategory);
+    });
     updateUrl(value, nextCategory);
   }
   function selectCategory(value: string) {
-    setCategory(value);
+    transition(() => setCategory(value));
     updateUrl(brand, value);
   }
   function clear() {
-    setSearch("");
-    setPurity("");
-    setOccasion("");
-    setBrand("");
-    setCategory("");
+    transition(() => {
+      setSearch("");
+      setPurity("");
+      setOccasion("");
+      setBrand("");
+      setCategory("");
+    });
     updateUrl("", "");
   }
   const normalize = (value: string) =>
@@ -157,7 +175,13 @@ export function Catalogue() {
       {results.length ? (
         <div className="product-grid">
           {results.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+            <div
+              key={p.slug}
+              className="card-slot"
+              style={{ viewTransitionName: p.slug }}
+            >
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       ) : (

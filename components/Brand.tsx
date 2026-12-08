@@ -27,7 +27,7 @@ export function Brand() {
     <Link prefetch={false} href="/" className="brand">
       <Emblem />
       <span>
-        {copy.brand}
+        <span className="brand-name">{copy.brand}</span>
         <small>{copy.descriptor}</small>
       </span>
     </Link>

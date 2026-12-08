@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { ProductCard, Photograph } from "@/components/ProductCard";
 import { Closing, Eyebrow } from "@/components/Shared";
 import { Reveal } from "@/components/Reveal";
+import { Showcase } from "@/components/Showcase";
 import { Icon } from "@/components/Icon";
 import { brandSlug, brands, copy } from "@/data/content";
 import { config, whatsapp } from "@/data/config";
@@ -15,29 +16,37 @@ export default function Home() {
     <>
       <Hero />
       <section id="signature" className="section wrap">
-        <div className="section-header">
-          <div>
-            <Eyebrow>{copy.featured.eyebrow}</Eyebrow>
-            <h2>{copy.featured.title}</h2>
-          </div>
-          <Link prefetch={false} href="/collection" className="text-link">
-            {copy.actions.viewAll}
-          </Link>
-        </div>
         <Reveal>
+          <div className="section-header">
+            <div>
+              <Eyebrow>{copy.featured.eyebrow}</Eyebrow>
+              <h2>{copy.featured.title}</h2>
+            </div>
+            <Link prefetch={false} href="/collection" className="text-link">
+              {copy.actions.viewAll}
+            </Link>
+            <span className="rule" />
+          </div>
+        </Reveal>
+        <Reveal className="stagger">
           <div className="product-grid">
             {products
               .filter((p) => p.featured)
+              .slice(0, 4)
               .map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
           </div>
         </Reveal>
       </section>
+      <Showcase />
       <section className="category-section">
         <div className="section wrap">
-          <Eyebrow>{copy.categories.eyebrow}</Eyebrow>
-          <h2>{copy.categories.title}</h2>
+          <Reveal>
+            <Eyebrow>{copy.categories.eyebrow}</Eyebrow>
+            <h2>{copy.categories.title}</h2>
+          </Reveal>
+          <Reveal className="stagger">
           <div className="category-grid">
             {brands.map((b) => {
               const match = products.find((p) => p.brand === b);
@@ -46,7 +55,7 @@ export default function Home() {
                   prefetch={false}
                   key={b}
                   href={`/brands/${brandSlug(b)}`}
-                  className="category-tile"
+                  className="category-tile skeleton"
                 >
                   {match && (
                     <Photograph
@@ -59,6 +68,7 @@ export default function Home() {
               );
             })}
           </div>
+          </Reveal>
         </div>
       </section>
       <section className="story-section">
@@ -80,8 +90,12 @@ export default function Home() {
         </div>
       </section>
       <section className="section wrap trust">
-        <Eyebrow>{copy.trust.eyebrow}</Eyebrow>
-        <h2>{copy.trust.title}</h2>
+        <Reveal>
+          <Eyebrow>{copy.trust.eyebrow}</Eyebrow>
+          <h2>{copy.trust.title}</h2>
+          <span className="rule" />
+        </Reveal>
+        <Reveal className="stagger">
         <div className="trust-grid">
           {copy.trust.items.map(([t, d], i) => (
             <div key={t}>
@@ -91,6 +105,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        </Reveal>
       </section>
       <section className="voices">
         <div className="wrap">

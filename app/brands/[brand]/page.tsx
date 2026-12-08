@@ -57,7 +57,9 @@ export default async function BrandPage({ params }: PageProps) {
                 pathname: "/collection",
                 query: { brand, category },
               }}
-              className={match ? "category-tile" : "category-tile is-empty"}
+              className={
+                match ? "category-tile skeleton" : "category-tile is-empty"
+              }
             >
               {match && (
                 <Photograph

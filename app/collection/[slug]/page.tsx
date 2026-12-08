@@ -6,7 +6,7 @@ import { copy } from "@/data/content";
 import { pageMetadata } from "@/data/metadata";
 import { Gallery } from "@/components/Gallery";
 import { Enquire, Eyebrow, JsonLd } from "@/components/Shared";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductCard, Stone } from "@/components/ProductCard";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: PageProps) {
     p.name,
     p.summary,
     "/collection/" + p.slug,
-    p.images[0].src,
+    // The SVG placeholder is not a valid share image; fall back to the default.
+    p.images[0].src.endsWith(".svg") ? undefined : p.images[0].src,
   );
 }
 export default async function ProductPage({ params }: PageProps) {
@@ -32,7 +33,12 @@ export default async function ProductPage({ params }: PageProps) {
   const specs = [
     [labels.brand, p.brand],
     [labels.category, p.category],
-    [labels.purity, p.purity],
+    [
+      labels.purity,
+      <abbr key="metal" title={labels.carat(p.purity)}>
+        {labels.metal(p.purity)}
+      </abbr>,
+    ],
     [labels.weight, p.weight || labels.weightFallback],
     [labels.stones, p.stones],
     [labels.finish, p.finish],
@@ -47,12 +53,13 @@ export default async function ProductPage({ params }: PageProps) {
         <div className="detail-copy">
           <Eyebrow>{p.brand}</Eyebrow>
           <h1>{p.name}</h1>
+          <Stone>{p.stones}</Stone>
           <p>{p.description}</p>
           <Enquire message={copy.messages.product(p.name)} />
           <h2>{labels.details}</h2>
           <dl>
             {specs.map(([k, v]) => (
-              <div key={k}>
+              <div key={String(k)}>
                 <dt>{k}</dt>
                 <dd>{v}</dd>
               </div>

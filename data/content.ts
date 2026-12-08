@@ -32,6 +32,9 @@ export const copy = {
     instagram: "Follow on Instagram",
     home: "Return Home",
     categoryEnquiry: "Enquire about this category",
+    discover: "Discover",
+    quickView: "Quick view",
+    close: "Close",
   },
   messages: {
     general:
@@ -52,25 +55,22 @@ export const copy = {
   },
   hero: [
     {
-      eyebrow: "Fine jewellery from the UAE",
       title: "Timeless Gold,",
       accent: "Modern Heirlooms.",
       text: "Discover finely crafted jewellery for the moments you treasure and the stories you carry.",
     },
     {
-      eyebrow: "The signature collection",
       title: "Everyday Gold,",
       accent: "Quiet Brilliance.",
       text: "Explore sculptural silhouettes and delicate details, chosen to become part of your everyday.",
     },
     {
-      eyebrow: "Made for your story",
       title: "A Golden Touch,",
       accent: "Entirely Yours.",
       text: "From a first sketch to a lasting keepsake, create something personal with our bespoke service.",
     },
   ],
-  scroll: "Scroll to discover",
+  showcase: { label: "Rings in focus" },
   featured: {
     eyebrow: "Handpicked for you",
     title: "The Signature Edit",
@@ -157,6 +157,8 @@ export const copy = {
     related: "You May Also Like",
     gallery: "Product gallery",
     detail: "Detail crop",
+    metal: (purity: string) => purity + " Gold",
+    carat: (purity: string) => purity.replace("K", " carat"),
   },
   custom: {
     eyebrow: "The bespoke atelier",

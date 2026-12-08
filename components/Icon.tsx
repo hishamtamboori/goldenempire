@@ -53,9 +53,10 @@ const paths = {
       <path d="m8 12 3 3 5-6" />
     </>
   ),
-  scroll: (
+  eye: (
     <>
-      <path d="M12 4v15m-5-5 5 5 5-5" />
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="2.5" />
     </>
   ),
   chevron: <path d="m9 5 7 7-7 7" />,

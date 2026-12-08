@@ -11,6 +11,42 @@ export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    // One passive listener, at most one update per frame.
+    let frame = 0;
+    function update() {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress.current)
+        progress.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    }
+    function onScroll() {
+      frame ||= requestAnimationFrame(update);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [path]);
+  useEffect(() => {
+    // While the full-screen menu is open, the page behind it is not reachable.
+    const behind = document.querySelectorAll<HTMLElement>(
+      "main, footer, .floating-wa",
+    );
+    behind.forEach((el) => (el.inert = open));
+    const desktop = window.matchMedia("(min-width: 1180px)");
+    const close = () => desktop.matches && setOpen(false);
+    desktop.addEventListener("change", close);
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      desktop.removeEventListener("change", close);
+    };
+  }, [open]);
   useEffect(() => {
     function close(event: KeyboardEvent) {
       if (event.key === "Escape" && open) {
@@ -22,7 +58,10 @@ export function Header() {
     return () => window.removeEventListener("keydown", close);
   }, [open]);
   return (
-    <header className="header">
+    <header
+      className={`header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}
+    >
+      <span aria-hidden="true" className="scroll-progress" ref={progress} />
       <div className="wrap header-inner">
         <Brand />
         <nav
@@ -66,7 +105,9 @@ export function Header() {
             aria-controls="main-nav"
             onClick={() => setOpen(!open)}
           >
-            <Icon name={open ? "close" : "menu"} />
+            <i />
+            <i />
+            <i />
           </button>
         </div>
       </div>

@@ -24,7 +24,20 @@ const serif = localFont({
   display: "swap",
 });
 const sans = localFont({
-  src: "../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+  src: [
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-300-normal.woff2",
+      weight: "300",
+    },
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+      weight: "400",
+    },
+    {
+      path: "../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+      weight: "500",
+    },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
@@ -52,6 +65,7 @@ export default function RootLayout({
     <html
       lang={config.language}
       dir={config.direction}
+      data-scroll-behavior="smooth"
       className={serif.variable + " " + sans.variable}
     >
       <body>
