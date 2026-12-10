@@ -11,6 +11,10 @@ export function Footer() {
           <div>
             <Brand />
             <p>{copy.footer.text}</p>
+            <div className="footer-contact">
+              <a href={"mailto:" + config.email}>{config.email}</a>
+              <a href={"tel:" + config.phone.replace(/\s+/g, "")}>{config.phone}</a>
+            </div>
           </div>
           <div>
             <h3>{copy.footer.links}</h3>

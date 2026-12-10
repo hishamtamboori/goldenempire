@@ -2,16 +2,18 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { copy } from "@/data/content";
-import { productBySlug } from "@/data/products";
+import { products } from "@/data/products";
 import { Photograph, Stone } from "./ProductCard";
 import { Reveal } from "./Reveal";
 
-const pieces = [
-  "vendome-louis-cartier-wedding-band",
+const showcaseSlugs = [
+  "three-row-layered-ring",
   "sweet-hearts-ring",
-  "pave-move-classique-ring",
-  "graff-signature-four-row-ring",
-].map(productBySlug);
+  "four-row-layered-ring",
+  "timeless-love-ring",
+];
+
+const pieces = showcaseSlugs.map((slug) => products.find((p) => p.slug === slug)!).filter(Boolean);
 
 // Desktop: a sticky stage that swaps rings as invisible "steps" cross mid-screen.
 // Mobile and reduced motion: the same markup, stacked (see globals.css).

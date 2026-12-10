@@ -32,15 +32,13 @@ export default function Contact() {
             <div>
               <dt>{t.email}</dt>
               <dd>
-                <a
-                  href={
-                    config.email
-                      ? "mailto:" + config.email
-                      : whatsapp(t.emailMessage)
-                  }
-                >
-                  {config.email || t.emailFallback}
-                </a>
+                <a href={"mailto:" + config.email}>{config.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>{t.phone}</dt>
+              <dd>
+                <a href={"tel:" + config.phone.replace(/\s+/g, "")}>{config.phone}</a>
               </dd>
             </div>
             <div>
@@ -52,13 +50,6 @@ export default function Contact() {
               <dd>{config.hours || t.hoursFallback}</dd>
             </div>
           </dl>
-          <iframe
-            className="map"
-            title={t.map}
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(config.mapQuery)}&z=${config.address ? 15 : 6}&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
         <EnquiryForm />
       </div>

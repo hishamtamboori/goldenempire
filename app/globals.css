@@ -125,6 +125,14 @@ body:has(.hero) .header:not(.is-scrolled, .is-open)::before { opacity: 0; }
 .card-enquire { display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; min-height: 44px; margin-top: auto; padding-top: 0.5rem; color: var(--accent); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; }
 .card-enquire:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 5px; }
 
+.product-swatches { display: flex; gap: 0.5rem; margin-top: 0.75rem; padding-top: 0.5rem; }
+.product-swatch { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: border-color var(--fast), transform var(--fast), box-shadow var(--fast); box-shadow: 0 0 0 1px var(--hairline) inset; }
+.product-swatch:hover { transform: scale(1.1); z-index: 1; }
+.product-swatch.is-active { border-color: var(--accent-strong); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-strong); }
+.product-swatch:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.product-swatch-tooltip { position: absolute; bottom: -1.5rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.625rem; color: var(--muted); background: var(--raised); padding: 0.125rem 0.375rem; border-radius: 2px; border: 1px solid var(--hairline); opacity: 0; pointer-events: none; transition: opacity var(--fast); }
+.product-swatch:hover .product-swatch-tooltip { opacity: 1; }
+
 @media (max-width: 599px) {
   #signature .product-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 1rem; }
   #signature .product-card { scroll-snap-align: start; }
@@ -274,6 +282,24 @@ dt { color: var(--muted); }
 .enquiry-form input, .enquiry-form textarea { background: var(--raised); color: var(--text); border: 1px solid var(--hairline); border-radius: 2px; padding: 0.75rem; font-size: 1rem; width: 100%; }
 .enquiry-form textarea { resize: vertical; }
 ::placeholder { color: var(--muted); }
+
+.custom-highlights { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--hairline); }
+.custom-highlights h3 { font-size: var(--text-lg); margin-bottom: 1.5rem; }
+.custom-highlights ul { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.custom-highlights li { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: 2px; }
+
+.swatch-selector { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.swatch-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.swatch-group-label { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); }
+.swatch-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.swatch { position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid var(--hairline); border-radius: 50%; background: var(--surface); cursor: pointer; transition: border-color var(--fast), transform var(--fast); }
+.swatch:hover { border-color: var(--accent-strong); transform: scale(1.05); }
+.swatch:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.swatch.is-active { border-color: var(--accent-strong); box-shadow: 0 0 0 2px var(--accent); }
+.swatch-icon { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.swatch-color { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--hairline); }
+.swatch-tooltip { position: absolute; bottom: -1.8rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-xs); color: var(--muted); background: var(--raised); padding: 0.25rem 0.5rem; border-radius: 2px; border: 1px solid var(--hairline); opacity: 0; pointer-events: none; transition: opacity var(--fast); }
+.swatch:hover .swatch-tooltip { opacity: 1; }
 
 [dir="rtl"] .hero-shade { transform: scaleX(-1); }
 [dir="rtl"] .select-box select { padding: 0 0.9rem 0 2.5rem; }

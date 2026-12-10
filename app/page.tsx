@@ -7,10 +7,15 @@ import { Showcase } from "@/components/Showcase";
 import { Icon } from "@/components/Icon";
 import { brandSlug, brands, copy } from "@/data/content";
 import { config, whatsapp } from "@/data/config";
-import { editorial, instagramPhotos, products } from "@/data/products";
+import { instagramPhotos, products } from "@/data/products";
 import { pageMetadata } from "@/data/metadata";
 export const metadata = pageMetadata(copy.seo.home, copy.seo.description, "/");
 const trustIcons = ["diamond", "shield", "petal", "pin", "sparkle"] as const;
+const storyPhoto = {
+  src: "/images/vancleef-celestial motif necklace.webp",
+  alt: "Van Cleef & Arpels Celestial 10 Motif Necklace in editorial setting",
+  position: "center",
+};
 export default function Home() {
   return (
     <>
@@ -74,7 +79,7 @@ export default function Home() {
       <section className="story-section">
         <div className="story-photo">
           <Photograph
-            photo={editorial.story}
+            photo={storyPhoto}
             sizes="(max-width: 700px) 100vw, 50vw"
           />
         </div>

@@ -1,5 +1,4 @@
 import { copy } from "@/data/content";
-import { editorial } from "@/data/products";
 import { pageMetadata } from "@/data/metadata";
 import { Closing, Eyebrow } from "@/components/Shared";
 import { Photograph } from "@/components/ProductCard";
@@ -11,6 +10,11 @@ export const metadata = pageMetadata(
 );
 export default function About() {
   const t = copy.about;
+  const aboutPhoto = {
+    src: "/images/vancleef-celestial motif necklace.webp",
+    alt: "Van Cleef & Arpels Celestial motif necklace in editorial setting",
+    position: "center",
+  };
   return (
     <>
       <section className="editorial-intro">
@@ -21,7 +25,7 @@ export default function About() {
         </div>
         <div className="intro-photo">
           <Photograph
-            photo={editorial.story}
+            photo={aboutPhoto}
             sizes="(max-width: 700px) 100vw, 50vw"
             eager
           />

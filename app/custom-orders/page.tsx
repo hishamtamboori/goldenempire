@@ -1,9 +1,9 @@
 import { copy } from "@/data/content";
-import { editorial } from "@/data/products";
 import { pageMetadata } from "@/data/metadata";
 import { Enquire, Eyebrow } from "@/components/Shared";
 import { Photograph } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
+import { Icon } from "@/components/Icon";
 export const metadata = pageMetadata(
   copy.custom.title,
   copy.custom.description,
@@ -11,6 +11,11 @@ export const metadata = pageMetadata(
 );
 export default function CustomOrders() {
   const t = copy.custom;
+  const customPhoto = {
+    src: "/images/cartier-Classic Radiance ring(rose gold).webp",
+    alt: "Cartier Classic Radiance wedding band in 18K rose gold",
+    position: "center",
+  };
   return (
     <>
       <section className="editorial-intro">
@@ -22,7 +27,7 @@ export default function CustomOrders() {
         </div>
         <div className="intro-photo">
           <Photograph
-            photo={editorial.bridal}
+            photo={customPhoto}
             sizes="(max-width: 700px) 100vw, 50vw"
             eager
           />
@@ -43,6 +48,17 @@ export default function CustomOrders() {
             </li>
           ))}
         </ol>
+        <div className="custom-highlights">
+          <h3>What's Included</h3>
+          <ul>
+            {t.highlights.map((item, index) => (
+              <li key={index}>
+                <Icon name="diamond" size={16} style={{ color: "var(--accent)" }} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <Enquire message={copy.messages.custom} />
       </section>
     </>

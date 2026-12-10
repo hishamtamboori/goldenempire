@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Suspense } from "react";
 import { products } from "@/data/products";
 import { siteUrl } from "@/data/config";
-import { copy } from "@/data/content";
 import { pageMetadata } from "@/data/metadata";
-import { Gallery } from "@/components/Gallery";
-import { Enquire, Eyebrow, JsonLd } from "@/components/Shared";
-import { ProductCard, Stone } from "@/components/ProductCard";
+import { ProductCard } from "@/components/ProductCard";
+import { ProductDetail } from "@/components/ProductDetail";
+import { JsonLd } from "@/components/Shared";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -23,60 +22,21 @@ export async function generateMetadata({ params }: PageProps) {
     p.name,
     p.summary,
     "/collection/" + p.slug,
-    // The SVG placeholder is not a valid share image; fall back to the default.
     p.images[0].src.endsWith(".svg") ? undefined : p.images[0].src,
   );
 }
 export default async function ProductPage({ params }: PageProps) {
-  const p = await getProduct(params),
-    labels = copy.product;
-  const specs = [
-    [labels.brand, p.brand],
-    [labels.category, p.category],
-    [
-      labels.purity,
-      <abbr key="metal" title={labels.carat(p.purity)}>
-        {labels.metal(p.purity)}
-      </abbr>,
-    ],
-    [labels.weight, p.weight || labels.weightFallback],
-    [labels.stones, p.stones],
-    [labels.finish, p.finish],
-  ];
+  const p = await getProduct(params);
+  const relatedProducts = products.filter((other) => other.slug !== p.slug).slice(0, 4);
   return (
-    <div className="wrap section product-page">
-      <Link prefetch={false} href="/collection" className="text-link">
-        {copy.actions.back}
-      </Link>
-      <div className="detail-layout">
-        <Gallery photos={p.images} />
-        <div className="detail-copy">
-          <Eyebrow>{p.brand}</Eyebrow>
-          <h1>{p.name}</h1>
-          <Stone>{p.stones}</Stone>
-          <p>{p.description}</p>
-          <Enquire message={copy.messages.product(p.name)} />
-          <h2>{labels.details}</h2>
-          <dl>
-            {specs.map(([k, v]) => (
-              <div key={String(k)}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-      <div className="section-header">
-        <h2>{labels.related}</h2>
-      </div>
+    <>
+      <Suspense fallback={<div className="wrap section product-page" />}>
+        <ProductDetail product={p} siteUrl={siteUrl} />
+      </Suspense>
       <div className="product-grid">
-        {products
-          .filter((other) => other.slug !== p.slug)
-          .slice(0, 4)
-          .map((other) => (
-            <ProductCard product={other} key={other.slug} />
-          ))}
+        {relatedProducts.map((other) => (
+          <ProductCard product={other} key={other.slug} />
+        ))}
       </div>
       <JsonLd
         value={{
@@ -88,12 +48,10 @@ export default async function ProductPage({ params }: PageProps) {
           sku: p.slug,
           brand: { "@type": "Brand", name: p.brand },
           url: siteUrl + "/collection/" + p.slug,
-          image: [
-            ...new Set(p.images.map((i) => new URL(i.src, siteUrl).href)),
-          ],
+          image: [...new Set(p.images.map((i) => new URL(i.src, siteUrl).href))],
           material: p.purity + " gold",
         }}
       />
-    </div>
+    </>
   );
 }
