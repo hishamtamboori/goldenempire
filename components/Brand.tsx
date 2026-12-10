@@ -6,7 +6,7 @@ export function Brand() {
   return (
     <Link prefetch={false} href="/" className="brand" aria-label={copy.brand}>
       <Image
-        src="/logo.png"
+        src="/logo-mark.png"
         alt=""
         width={40}
         height={40}

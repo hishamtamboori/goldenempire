@@ -51,7 +51,6 @@ export const metadata: Metadata = {
     title: copy.brand,
     statusBarStyle: "black-translucent",
   },
-  icons: { icon: "/logo.png", apple: "/logo.png" },
 };
 export const viewport: Viewport = {
   themeColor: "#10100f",
