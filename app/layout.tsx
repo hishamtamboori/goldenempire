@@ -51,7 +51,6 @@ export const metadata: Metadata = {
     title: copy.brand,
     statusBarStyle: "black-translucent",
   },
-  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
 };
 export const viewport: Viewport = {
   themeColor: "#10100f",
@@ -85,7 +84,7 @@ export default function RootLayout({
             "@id": siteUrl + "/#business",
             name: copy.brand,
             url: siteUrl,
-            image: siteUrl + "/images/social.jpg",
+            image: siteUrl + "/images/hero-ring.webp",
             address: {
               "@type": "PostalAddress",
               addressCountry: "AE",
@@ -93,10 +92,8 @@ export default function RootLayout({
             },
             areaServed: "AE",
             sameAs: [config.instagram],
-            ...(config.email && { email: config.email }),
-            ...(/^\d+$/.test(WHATSAPP_NUMBER) && {
-              telephone: "+" + WHATSAPP_NUMBER,
-            }),
+            email: config.email,
+            telephone: config.phone,
           }}
         />
       </body>

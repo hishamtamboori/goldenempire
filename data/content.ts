@@ -1,4 +1,6 @@
 // Shared interface and editorial copy. Product-specific copy lives in products.ts.
+export const DIAMOND_LABEL = "18K Pure Diamond";
+
 export const copy = {
   brand: "Golden Empire",
   descriptor: "Fine Jewellery",
@@ -164,7 +166,7 @@ export const copy = {
     eyebrow: "The bespoke atelier",
     title: "Jewellery, Made Personal.",
     description:
-      "A family motif, a meaningful date or a silhouette you have always imagined. Bring us your idea and we will explore its possibilities together.",
+      "A family motif, a meaningful date or a silhouette you have always imagined. Bring us your idea and we will explore its possibilities together. Our bespoke service transforms your vision into a one-of-a-kind heirloom, guiding you through every stage from initial sketch to final polish.",
     process: "The Bespoke Process",
     steps: [
       [
@@ -184,6 +186,20 @@ export const copy = {
         "We share the finishing details and arrange the handover of your personal commission.",
       ],
     ],
+    highlights: [
+      "Personal consultation to understand your vision",
+      "Choice of 18K yellow, white or rose gold",
+      "Hand-selected natural diamonds and gemstones",
+      "Design sketches and approval before crafting",
+      "Engraving and personalisation options",
+      "Resizing and aftercare support",
+      "Discreet, insured delivery",
+    ],
+    placeholders: {
+      timeline: "[X weeks]",
+      priceRange: "[Price on request]",
+      certification: "[Certification details available on request]",
+    },
   },
   about: {
     eyebrow: "Our story",
@@ -204,6 +220,7 @@ export const copy = {
     chat: "WhatsApp",
     social: "Instagram",
     email: "Email",
+    phone: "Phone",
     emailFallback: "Request our email on WhatsApp",
     emailMessage: "Hello Golden Empire, how can I contact you by email?",
     location: "Location",
@@ -245,10 +262,6 @@ export const categories = [
   "Necklaces",
   "Earrings",
   "Bracelets",
-  "Bangles",
-  "Pendants",
-  "Sets",
-  "Bridal",
 ] as const;
 export const occasions = ["Bridal", "Daily wear", "Gifting"] as const;
 export const purities = ["18K", "21K", "22K", "24K"] as const;

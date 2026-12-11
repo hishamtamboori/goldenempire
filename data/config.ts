@@ -1,11 +1,12 @@
 // Replace the placeholder with the complete international number, digits only.
-export const WHATSAPP_NUMBER = "971XXXXXXXXX";
+export const WHATSAPP_NUMBER = "971586259291";
 
 export const config = {
   language: "en",
   direction: "ltr" as "ltr" | "rtl",
   instagram: "https://www.instagram.com/goldenempire.ae/",
-  email: "", // Add a verified mailbox to enable the mailto link.
+  email: "nika.barabash@icloud.com",
+  phone: "+971586259291",
   hours: "", // Enter the confirmed local working hours.
   address: "", // Enter a confirmed showroom address to replace the service area.
   mapQuery: "United Arab Emirates",

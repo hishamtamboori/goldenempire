@@ -1,10 +1,13 @@
+"use client";
 import Link from "next/link";
-import type { Product, Photo } from "@/data/products";
+import { useState } from "react";
+import type { Product, Photo, Variant } from "@/data/products";
 import { getImageProps } from "next/image";
-import { copy } from "@/data/content";
+import { copy, DIAMOND_LABEL } from "@/data/content";
 import { Enquire } from "./Shared";
 import { Icon } from "./Icon";
 import { QuickView } from "./QuickView";
+import { ProductCardSwatches } from "./ProductCardSwatches";
 export function Photograph({
   photo,
   sizes,
@@ -30,15 +33,29 @@ export function Photograph({
   return <img {...props} />;
 }
 export function Stone({ children }: { children: React.ReactNode }) {
+  const display = String(children)
+    .replace(/\bWhite Diamond\b/g, DIAMOND_LABEL)
+    .replace(/\bDiamond\b/g, DIAMOND_LABEL);
   return (
     <p className="stone">
       <Icon name="diamond" size={14} />
-      <span>{children}</span>
+      <span>{display}</span>
     </p>
   );
 }
 export function ProductCard({ product }: { product: Product }) {
   const href = `/collection/${product.slug}`;
+  const [selectedImage, setSelectedImage] = useState(product.images[0]);
+  const [selectedVariant, setSelectedVariant] = useState<Variant | null>(null);
+
+  const handleVariantSelect = (variant: Variant) => {
+    setSelectedVariant(variant);
+    setSelectedImage(variant.images[0] || product.images[0]);
+  };
+
+  const metalVariants = (product.variants || product.variantGroups?.flatMap((g) => g.variants) || [])
+    .filter((v) => v.metal && !v.stone);
+
   return (
     <article className="product-card">
       <div className="product-media">
@@ -51,7 +68,7 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <div className="product-image skeleton">
             <Photograph
-              photo={product.images[0]}
+              photo={selectedImage}
               sizes="(max-width: 599px) 94vw, (max-width: 999px) 46vw, (max-width: 1279px) 31vw, 23vw"
             />
             <span className="sweep" />
@@ -78,6 +95,12 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <Stone>{product.stones}</Stone>
       <p className="card-desc">{product.summary}</p>
+      {metalVariants.length > 1 && (
+        <ProductCardSwatches 
+          product={product} 
+          onVariantSelect={handleVariantSelect} 
+        />
+      )}
       <Enquire
         className="card-enquire"
         message={copy.messages.product(product.name)}

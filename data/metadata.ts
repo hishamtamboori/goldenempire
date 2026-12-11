@@ -4,7 +4,7 @@ export function pageMetadata(
   title: string,
   description: string,
   path: string,
-  image = "/images/social.jpg",
+  image = "/images/hero-ring.webp",
 ): Metadata {
   return {
     title,
