@@ -35,6 +35,11 @@ export default function About() {
         {[
           [t.craft, t.body],
           [t.values, t.valueText],
+          [t.heritage.title, t.heritage.text],
+          [t.craftsmanship.title, t.craftsmanship.text],
+          [t.designPhilosophy.title, t.designPhilosophy.text],
+          [t.customerService.title, t.customerService.text],
+          [t.invitation.title, t.invitation.text],
         ].map(([h, p]) => (
           <Reveal key={h}>
             <h2>{h}</h2>

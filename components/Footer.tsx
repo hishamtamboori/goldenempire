@@ -12,8 +12,14 @@ export function Footer() {
             <Brand />
             <p>{copy.footer.text}</p>
             <div className="footer-contact">
-              <a href={"mailto:" + config.email}>{config.email}</a>
-              <a href={"tel:" + config.phone.replace(/\s+/g, "")}>{config.phone}</a>
+              <a href={"tel:" + config.phone.replace(/\s+/g, "")} className="contact-item">
+                <img src="/images/icons/phone-icon.svg" alt="" aria-hidden="true" width="16" height="16" />
+                <span>{config.phone}</span>
+              </a>
+              <a href={"mailto:" + config.email} className="contact-item">
+                <img src="/images/icons/email-icon.svg" alt="" aria-hidden="true" width="16" height="16" />
+                <span>{config.email}</span>
+              </a>
             </div>
           </div>
           <div>

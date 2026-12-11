@@ -36,11 +36,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/collection/medium-move-noa-engraved-bangle",
-        destination: "/collection/linear-spark-bangle",
-        permanent: true,
-      },
-      {
         source: "/collection/vendome-louis-cartier-wedding-band",
         destination: "/collection/three-row-layered-ring",
         permanent: true,
@@ -78,6 +73,11 @@ const nextConfig: NextConfig = {
       {
         source: "/collection/bvlgari-bvlgari-bracelet",
         destination: "/collection/onyx-bracelet",
+        permanent: true,
+      },
+      {
+        source: "/collection/tildas-bow-diamond-earrings",
+        destination: "/collection/bow-earrings",
         permanent: true,
       },
     ];

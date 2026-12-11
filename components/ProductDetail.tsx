@@ -9,6 +9,26 @@ import { SwatchSelector, getActiveVariant } from "./SwatchSelector";
 import { copy, DIAMOND_LABEL } from "@/data/content";
 import type { Product, Variant } from "@/data/products";
 
+const VIEWED_PRODUCTS_KEY = "goldenempire_viewed_products";
+const MAX_VIEWED_PRODUCTS = 20;
+
+function addToViewedProducts(slug: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const stored = localStorage.getItem("goldenempire_viewed_products");
+    const viewed = stored ? JSON.parse(stored) : [];
+    // Remove if already exists
+    const filtered = viewed.filter((s: string) => s !== slug);
+    // Add to front
+    filtered.unshift(slug);
+    // Limit to max
+    const updated = filtered.slice(0, MAX_VIEWED_PRODUCTS);
+    localStorage.setItem(VIEWED_PRODUCTS_KEY, JSON.stringify(updated));
+  } catch {
+    // Ignore localStorage errors
+  }
+}
+
 interface ProductDetailProps {
   product: Product;
   siteUrl: string;
@@ -39,6 +59,8 @@ export function ProductDetail({ product, siteUrl }: ProductDetailProps) {
 
   const formatStones = (stones: string) =>
     stones
+      // Normalize: ensure we don't have "18K Pure Diamond" already in the data
+      .replace(/\b18K\s+Pure\s+Diamond\b/g, "Diamond")
       .replace(/\bWhite Diamond\b/g, DIAMOND_LABEL)
       .replace(/\bDiamond\b/g, DIAMOND_LABEL);
 
@@ -57,6 +79,11 @@ export function ProductDetail({ product, siteUrl }: ProductDetailProps) {
       setDisplayWeight(product.weight);
     }
   }, [activeVariant, product]);
+
+  // Track viewed product for recommendations
+  useEffect(() => {
+    addToViewedProducts(product.slug);
+  }, [product.slug]);
 
   const handleVariantChange = useCallback(
     (variant: Variant) => {

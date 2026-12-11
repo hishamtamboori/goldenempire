@@ -8,7 +8,7 @@ interface ProductCardSwatchesProps {
   onVariantSelect?: (variant: Variant, index: number) => void;
 }
 
-const METAL_COLOR_MAP: Record<string, string> = {
+const VARIANT_COLOR_MAP: Record<string, string> = {
   "white gold": "#f0f0f0",
   "yellow gold": "#d9b76f",
   "rose gold": "#e8b4a0",
@@ -16,16 +16,67 @@ const METAL_COLOR_MAP: Record<string, string> = {
   "yellow": "#d9b76f",
   "rose": "#e8b4a0",
   "silver": "#f0f0f0",
+  "gold": "#d9b76f",
+  "18k gold": "#d9b76f",
+  "blue agate": "#4a90d9",
+  "malachite": "#0b6e3f",
+  "tiger eye": "#4a3728",
+  "onyx": "#000000",
+  "mother-of-pearl": "#f5f0e8",
+  "carnelian": "#c41e3a",
+  "ruby": "#c41e3a",
+  "lapis lazuli": "#4a90d9",
+  "agate": "#4a3728",
 };
 
-function getMetalVariants(product: Product): Variant[] {
-  const allVariants = product.variants || product.variantGroups?.flatMap((g) => g.variants) || [];
-  return allVariants.filter((v) => v.metal && !v.stone);
+// Map variant label to color keywords found in image filenames
+function getVariantColorKeywords(label: string): string[] {
+  const normalized = label.toLowerCase().trim();
+  const keywords: string[] = [];
+  
+  // Metal keywords
+  if (normalized.includes("rose")) keywords.push("rose");
+  if (normalized.includes("yellow") || normalized.includes("gold")) keywords.push("gold");
+  if (normalized.includes("white") || normalized.includes("silver")) keywords.push("silver");
+  
+  // Stone keywords
+  if (normalized.includes("tiger")) keywords.push("brown");
+  if (normalized.includes("carnelian")) keywords.push("red", "brown", "ring2");
+  if (normalized.includes("mother") || normalized.includes("pearl")) keywords.push("white");
+  if (normalized.includes("malachite") || normalized.includes("jade")) keywords.push("green");
+  if (normalized.includes("blue") || normalized.includes("agate") || normalized.includes("lapis")) keywords.push("blue");
+  if (normalized.includes("onyx") || normalized.includes("black")) keywords.push("black");
+  if (normalized.includes("ruby") || normalized.includes("rubellite")) keywords.push("red");
+  if (normalized.includes("yellow diamond")) keywords.push("yellow");
+  
+  return keywords;
 }
 
-function getMetalColor(label: string): string {
+// Check if a variant has matching images by looking at image filenames
+function variantHasMatchingImages(variant: Variant): boolean {
+  if (!variant.images || variant.images.length === 0) return false;
+  
+  const keywords = getVariantColorKeywords(variant.label);
+  if (keywords.length === 0) return true;
+  
+  for (const img of variant.images) {
+    const src = img.src.toLowerCase();
+    for (const keyword of keywords) {
+      if (src.includes(keyword)) return true;
+    }
+  }
+  
+  return false;
+}
+
+function getAllVariants(product: Product): Variant[] {
+  const allVariants = product.variants || product.variantGroups?.flatMap((g) => g.variants) || [];
+  return allVariants;
+}
+
+function getVariantColor(label: string): string {
   const normalized = label.toLowerCase().trim();
-  for (const [key, color] of Object.entries(METAL_COLOR_MAP)) {
+  for (const [key, color] of Object.entries(VARIANT_COLOR_MAP)) {
     if (normalized.includes(key)) return color;
   }
   return "#cccccc";
@@ -34,45 +85,53 @@ function getMetalColor(label: string): string {
 function getShortLabel(label: string): string {
   const normalized = label.toLowerCase().trim();
   if (normalized.includes("white") || normalized.includes("silver")) return "White";
-  if (normalized.includes("yellow")) return "Yellow";
+  if (normalized.includes("gold") && !normalized.includes("rose")) return "Gold";
   if (normalized.includes("rose")) return "Rose";
+  if (normalized.includes("blue") || normalized.includes("lapis")) return "Blue";
+  if (normalized.includes("malachite") || normalized.includes("jade")) return "Green";
+  if (normalized.includes("tiger") || normalized.includes("onyx") || normalized.includes("carnelian") || normalized.includes("agate")) return "Brown";
+  if (normalized.includes("mother") || normalized.includes("pearl")) return "White";
+  if (normalized.includes("ruby") || normalized.includes("rubellite")) return "Red";
   return label;
 }
 
 export function ProductCardSwatches({ product, onVariantSelect }: ProductCardSwatchesProps) {
-  const metalVariants = getMetalVariants(product);
+  const allVariants = getAllVariants(product);
   
-  if (metalVariants.length <= 1) return null;
+  if (allVariants.length <= 1) return null;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   
   const displayIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
-  const activeVariant = metalVariants[displayIndex];
+  const activeVariant = allVariants[displayIndex];
 
   const handleClick = (index: number) => {
     setActiveIndex(index);
-    onVariantSelect?.(metalVariants[index], index);
+    onVariantSelect?.(allVariants[index], index);
   };
 
   return (
-    <div className="product-swatches" role="group" aria-label="Metal color options">
-      {metalVariants.map((variant, index) => {
+    <div className="product-swatches" role="group" aria-label="Color options">
+      {allVariants.map((variant, index) => {
         const isActive = index === displayIndex;
-        const color = getMetalColor(variant.label);
+        const color = getVariantColor(variant.label);
         const shortLabel = getShortLabel(variant.label);
+        const hasMatchingImages = variantHasMatchingImages(variant);
         
         return (
           <button
             key={variant.id}
             type="button"
-            className={`product-swatch ${isActive ? "is-active" : ""}`}
-            aria-label={`${shortLabel} gold`}
+            className={`product-swatch ${isActive ? "is-active" : ""} ${!hasMatchingImages ? "no-image" : ""}`}
+            aria-label={shortLabel}
             aria-pressed={isActive}
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
             onClick={() => handleClick(index)}
             style={{ backgroundColor: color }}
+            disabled={!hasMatchingImages}
+            title={!hasMatchingImages ? `No image available for ${variant.label}` : undefined}
           >
             <span className="product-swatch-tooltip">{shortLabel}</span>
           </button>

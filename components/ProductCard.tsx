@@ -34,6 +34,8 @@ export function Photograph({
 }
 export function Stone({ children }: { children: React.ReactNode }) {
   const display = String(children)
+    // Normalize: ensure we don't have "18K Pure Diamond" already in the data
+    .replace(/\b18K\s+Pure\s+Diamond\b/g, "Diamond")
     .replace(/\bWhite Diamond\b/g, DIAMOND_LABEL)
     .replace(/\bDiamond\b/g, DIAMOND_LABEL);
   return (
@@ -53,8 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
     setSelectedImage(variant.images[0] || product.images[0]);
   };
 
-  const metalVariants = (product.variants || product.variantGroups?.flatMap((g) => g.variants) || [])
-    .filter((v) => v.metal && !v.stone);
+  const allVariants = (product.variants || product.variantGroups?.flatMap((g) => g.variants) || []);
 
   return (
     <article className="product-card">
@@ -95,7 +96,7 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <Stone>{product.stones}</Stone>
       <p className="card-desc">{product.summary}</p>
-      {metalVariants.length > 1 && (
+      {allVariants.length > 1 && (
         <ProductCardSwatches 
           product={product} 
           onVariantSelect={handleVariantSelect} 

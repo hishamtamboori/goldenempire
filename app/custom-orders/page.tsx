@@ -59,7 +59,9 @@ export default function CustomOrders() {
             ))}
           </ul>
         </div>
-        <Enquire message={copy.messages.custom} />
+        <div className="custom-whatsapp-btn">
+          <Enquire message={copy.messages.custom} />
+        </div>
       </section>
     </>
   );

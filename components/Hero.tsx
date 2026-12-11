@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { copy } from "@/data/content";
 import { heroPhotos } from "@/data/products";
-import { Enquire } from "./Shared";
 
 const INTERVAL = 4000;
 
@@ -86,11 +85,6 @@ export function Hero() {
                 </Title>
                 <p className="hero-description">{item.text}</p>
                 <div className="hero-actions">
-                  <Enquire
-                    message={
-                      bespoke ? copy.messages.custom : copy.messages.general
-                    }
-                  />
                   <Link
                     prefetch={false}
                     className="btn btn-outline"
