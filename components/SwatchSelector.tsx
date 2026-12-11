@@ -19,17 +19,22 @@ const SWATCH_ICON_MAP: Record<string, string> = {
   "white gold": "/images/color icon/white.jpg",
   "yellow gold": "/images/color icon/gold.jpg",
   "rose gold": "/images/color icon/rose gold.avif",
+  "18k gold": "/images/color icon/gold.jpg",
+  "18k gold,": "/images/color icon/gold.jpg",
+  "gold": "/images/color icon/gold.jpg",
   "silver": "/images/color icon/Silver.avif",
   "carnelian": "/images/color icon/red.jpg",
   "ruby": "/images/color icon/red.jpg",
   "mother-of-pearl": "/images/color icon/white.jpg",
   "malachite": "/images/color icon/green.avif",
   "tiger eye": "/images/color icon/brown.jpg",
-  "onyx": "/images/color icon/brown.jpg",
-  "blue agate": "/images/color icon/blue.jpg",
+  "onyx": "/images/color icon/black.jpg",
+  "blue agate": "/images/color icon/blue.webp",
   "jade": "/images/color icon/green.avif",
   "yellow diamond": "/images/color icon/yellow.jpg",
   "pink rubellite": "/images/color icon/red.jpg",
+  "lapis lazuli": "/images/color icon/blue.webp",
+  "agate": "/images/color icon/brown.jpg",
 };
 
 // Map variant label to color keywords found in image filenames
@@ -43,10 +48,11 @@ function getVariantColorKeywords(label: string): string[] {
   if (normalized.includes("white") || normalized.includes("silver")) keywords.push("silver");
   
   // Stone keywords
-  if (normalized.includes("tiger") || normalized.includes("carnelian")) keywords.push("brown");
+  if (normalized.includes("tiger")) keywords.push("brown");
+  if (normalized.includes("carnelian")) keywords.push("red", "brown", "ring2");
   if (normalized.includes("mother") || normalized.includes("pearl")) keywords.push("white");
   if (normalized.includes("malachite") || normalized.includes("jade")) keywords.push("green");
-  if (normalized.includes("blue") || normalized.includes("agate")) keywords.push("blue");
+  if (normalized.includes("blue") || normalized.includes("agate") || normalized.includes("lapis")) keywords.push("blue");
   if (normalized.includes("onyx") || normalized.includes("black")) keywords.push("black");
   if (normalized.includes("ruby") || normalized.includes("rubellite")) keywords.push("red");
   if (normalized.includes("yellow diamond")) keywords.push("yellow");
@@ -83,13 +89,15 @@ function getSwatchIconSrc(label: string): string | null {
 function getSwatchColor(label: string): string {
   const normalized = label.toLowerCase().trim();
   if (normalized.includes("rose")) return "#e8b4a0";
-  if (normalized.includes("yellow") || normalized.includes("gold")) return "#d9b76f";
+  if (normalized.includes("gold") && !normalized.includes("rose")) return "#d9b76f";
   if (normalized.includes("white") || normalized.includes("silver")) return "#f0f0f0";
   if (normalized.includes("carnelian") || normalized.includes("ruby") || normalized.includes("rubellite")) return "#c41e3a";
   if (normalized.includes("malachite") || normalized.includes("jade")) return "#0b6e3f";
-  if (normalized.includes("tiger") || normalized.includes("onyx")) return "#4a3728";
+  if (normalized.includes("tiger")) return "#4a3728";
+  if (normalized.includes("onyx")) return "#000000";
+  if (normalized.includes("agate")) return "#4a3728";
   if (normalized.includes("mother-of-pearl") || normalized.includes("pearl")) return "#f5f0e8";
-  if (normalized.includes("blue agate")) return "#4a90d9";
+  if (normalized.includes("blue agate") || normalized.includes("lapis")) return "#4a90d9";
   if (normalized.includes("yellow diamond")) return "#f9e79f";
   return "#cccccc";
 }

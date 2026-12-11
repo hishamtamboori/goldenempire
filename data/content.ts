@@ -188,7 +188,7 @@ export const copy = {
     ],
     highlights: [
       "Personal consultation to understand your vision",
-      "Choice of 18K yellow, white or rose gold",
+      "Choice of 18K Gold, white or rose gold",
       "Hand-selected natural diamonds and gemstones",
       "Design sketches and approval before crafting",
       "Engraving and personalisation options",
@@ -211,6 +211,26 @@ export const copy = {
     values: "Clarity at every step",
     valueText:
       "Our team can walk you through the purity, finish, stone details and care of a piece before you choose it. We welcome questions about documentation and bespoke possibilities.",
+    heritage: {
+      title: "Heritage & Story",
+      text: "Founded in 2026 in the UAE, Golden Empire was born from a passion for exceptional jewellery that transcends trends. Our story is one of dedication to the timeless art of goldsmithing, blending traditional techniques with contemporary design to create pieces that become cherished heirlooms."
+    },
+    craftsmanship: {
+      title: "Craftsmanship & Quality",
+      text: "Every piece is meticulously crafted in 18K gold, set with certified diamonds and hand-selected gemstones. Our artisans combine generations of goldsmithing expertise with modern precision, ensuring each piece meets the highest standards of quality and durability."
+    },
+    designPhilosophy: {
+      title: "Design Philosophy",
+      text: "We believe jewellery should be both beautiful and meaningful. Our designs draw inspiration from the rich cultural heritage of the UAE and the timeless elegance of gold, creating pieces that are at once contemporary and enduring — designed to be worn, loved, and passed down through generations."
+    },
+    customerService: {
+      title: "Commitment to You",
+      text: "Our relationship with you extends far beyond the purchase. From personal consultations to lifetime care services, we are dedicated to ensuring your experience with Golden Empire is as exceptional as the jewellery itself."
+    },
+    invitation: {
+      title: "Visit Us",
+      text: "We invite you to explore our collections online or visit our UAE showroom for a personal consultation. Let us help you find the piece that tells your story."
+    }
   },
   contact: {
     eyebrow: "At your service",
