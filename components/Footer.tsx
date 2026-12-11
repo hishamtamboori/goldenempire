@@ -13,11 +13,11 @@ export function Footer() {
             <p>{copy.footer.text}</p>
             <div className="footer-contact">
               <a href={"tel:" + config.phone.replace(/\s+/g, "")} className="contact-item">
-                <img src="/images/icons/phone-icon.svg" alt="" aria-hidden="true" width="16" height="16" />
+                <Icon name="phone" size={16} />
                 <span>{config.phone}</span>
               </a>
               <a href={"mailto:" + config.email} className="contact-item">
-                <img src="/images/icons/email-icon.svg" alt="" aria-hidden="true" width="16" height="16" />
+                <Icon name="mail" size={16} />
                 <span>{config.email}</span>
               </a>
             </div>

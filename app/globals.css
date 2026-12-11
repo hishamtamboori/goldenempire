@@ -256,7 +256,7 @@ footer { border-top: 1px solid var(--hairline); background: var(--bg); }
 .footer-contact { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
 .footer-contact .contact-item { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: var(--text-sm); transition: color var(--fast); }
 .footer-contact .contact-item:hover { color: var(--accent-strong); }
-.footer-contact .contact-item img { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent-soft); }
+.footer-contact .contact-item svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--accent-soft); }
 .footer-contact .contact-item span { word-break: break-word; }
 .copyright { border-top: 1px solid var(--hairline); padding-block: 1.3rem; padding-inline-end: 4rem; font-size: 0.8rem; color: var(--muted); }
 .floating-wa { position: fixed; bottom: max(1.25rem, env(safe-area-inset-bottom)); right: max(1.25rem, env(safe-area-inset-right)); z-index: 15; }

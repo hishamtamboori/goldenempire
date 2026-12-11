@@ -23,7 +23,6 @@ export default function CustomOrders() {
           <Eyebrow>{t.eyebrow}</Eyebrow>
           <h1>{t.title}</h1>
           <p>{t.description}</p>
-          <Enquire message={copy.messages.custom} />
         </div>
         <div className="intro-photo">
           <Photograph
