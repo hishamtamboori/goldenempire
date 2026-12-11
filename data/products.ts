@@ -800,12 +800,11 @@ const vcaButterflyNecklaceVariants: Variant[] = [
   },
 ];
 
-// Fixed Clover Essence Ring variants - add missing Gold Carnelian variant
+// Fixed Clover Essence Ring variants - two variants: Mother-of-pearl and Carnelian
 const vcaCloverEssenceRingVariantsFixed: Variant[] = [
   {
-    id: "yellow-gold-mop",
-    label: "18K Gold, Mother-of-pearl & Diamond",
-    metal: "Gold",
+    id: "mother-of-pearl",
+    label: "Mother-of-pearl",
     stone: "Mother-of-pearl",
     images: gallery(photo("vancleef-Clover Essence ring", "Van Cleef & Arpels Clover Essence Ring in 18K gold with mother-of-pearl and diamond")),
     description: "This elegant heart-shaped ring combines 18K gold with mother-of-pearl and a sparkling diamond, celebrating love through a delicate and timeless design.",
@@ -813,23 +812,12 @@ const vcaCloverEssenceRingVariantsFixed: Variant[] = [
     stones: "Diamond, Mother-of-pearl",
   },
   {
-    id: "yellow-gold-carnelian",
-    label: "18K Gold, Carnelian & Diamond",
-    metal: "Gold",
+    id: "carnelian",
+    label: "Carnelian",
     stone: "Carnelian",
     images: gallery(photo("vancleef-Clover Essence ring2", "Van Cleef & Arpels Clover Essence Ring in 18K gold with carnelian and diamond")),
     description: "This elegant heart-shaped ring combines 18K gold with carnelian and a sparkling diamond, celebrating love through a delicate and timeless design.",
     finish: "Gold",
-    stones: "Diamond, Carnelian",
-  },
-  {
-    id: "rose-gold-carnelian",
-    label: "18K Rose Gold, Carnelian & Diamond",
-    metal: "Rose Gold",
-    stone: "Carnelian",
-    images: gallery(photo("vancleef-Clover Essence ring2", "Van Cleef & Arpels Clover Essence Ring in 18K rose gold with carnelian and diamond")),
-    description: "This elegant heart-shaped ring combines 18K rose gold with carnelian and a sparkling diamond, celebrating love through a delicate and timeless design.",
-    finish: "Rose gold",
     stones: "Diamond, Carnelian",
   },
 ];
