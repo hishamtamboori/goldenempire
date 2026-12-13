@@ -143,6 +143,21 @@ body:has(.hero) .header:not(.is-scrolled, .is-open)::before { opacity: 0; }
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-strong);
 }
 
+/* Red/Carnelian swatch: hover, active, focus rings = #c41e3a (not brown) */
+.product-swatch[style*="#c41e3a"]:hover,
+.product-swatch[style*="rgb(196, 30, 58)"]:hover {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #c41e3a;
+}
+.product-swatch[style*="#c41e3a"].is-active,
+.product-swatch[style*="rgb(196, 30, 58)"].is-active {
+  border-color: #c41e3a;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #c41e3a;
+}
+.product-swatch[style*="#c41e3a"]:focus-visible,
+.product-swatch[style*="rgb(196, 30, 58)"]:focus-visible {
+  outline-color: #c41e3a;
+}
+
 /* Smooth transitions for detail page swatches */
 .swatch-icon { transition: opacity var(--fast), transform var(--fast); }
 .swatch-color { transition: background-color var(--fast); }
@@ -384,6 +399,19 @@ dt { color: var(--muted); }
 .swatch-color { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--hairline); }
 .swatch-tooltip { position: absolute; bottom: -1.8rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-xs); color: var(--muted); background: var(--raised); padding: 0.25rem 0.5rem; border-radius: 2px; border: 1px solid var(--hairline); opacity: 0; pointer-events: none; transition: opacity var(--fast); }
 .swatch:hover .swatch-tooltip { opacity: 1; }
+
+/* Red/Carnelian swatch: hover, active, focus rings = #c41e3a (not brown) */
+.swatch[data-swatch-color="#c41e3a"]:hover {
+  border-color: #c41e3a;
+  box-shadow: 0 0 0 2px #c41e3a;
+}
+.swatch[data-swatch-color="#c41e3a"].is-active {
+  border-color: #c41e3a;
+  box-shadow: 0 0 0 2px #c41e3a;
+}
+.swatch[data-swatch-color="#c41e3a"]:focus-visible {
+  outline-color: #c41e3a;
+}
 
 [dir="rtl"] .hero-shade { transform: scaleX(-1); }
 [dir="rtl"] .select-box select { padding: 0 0.9rem 0 2.5rem; }

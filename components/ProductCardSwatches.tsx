@@ -74,17 +74,8 @@ function getVariantColorKeywords(label: string, stone?: string): string[] {
 function variantHasMatchingImages(variant: Variant): boolean {
   if (!variant.images || variant.images.length === 0) return false;
   
-  const keywords = getVariantColorKeywords(variant.label, variant.stone);
-  if (keywords.length === 0) return true;
-  
-  for (const img of variant.images) {
-    const src = img.src.toLowerCase();
-    for (const keyword of keywords) {
-      if (src.includes(keyword)) return true;
-    }
-  }
-  
-  return false;
+  // Trust the data: if images are explicitly assigned, they are valid
+  return true;
 }
 
 function getAllVariants(product: Product): Variant[] {
@@ -132,7 +123,7 @@ export function ProductCardSwatches({ product, onVariantSelect }: ProductCardSwa
   return (
     <div className="product-swatches" role="group" aria-label="Color options">
       {allVariants.map((variant, index) => {
-        const isActive = index === displayIndex;
+        const isActive = index === activeIndex;
         const color = getVariantColor(variant.label);
         const shortLabel = getShortLabel(variant.label);
         const hasMatchingImages = variantHasMatchingImages(variant);
