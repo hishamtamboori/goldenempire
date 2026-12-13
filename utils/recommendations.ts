@@ -110,12 +110,25 @@ export function getRecommendations(options: RecommendationOptions): Product[] {
   const brandCounts = new Map<string, number>();
   const recommendations: Product[] = [];
 
+  // First pass: pick from different brands
   for (const { product } of scoredProducts) {
-    const count = brandCounts.get(product.brand) || 0;
-    if (count < 1) {
+    const brandCount = brandCounts.get(product.brand) || 0;
+    if (brandCount < 1) {
       recommendations.push(product);
-      brandCounts.set(product.brand, count + 1);
+      brandCounts.set(product.brand, brandCount + 1);
       if (recommendations.length >= count) break;
+    }
+  }
+
+  // Backfill: if not enough distinct brands, fill remaining slots with best remaining products
+  if (recommendations.length < count) {
+    const usedSlugs = new Set(recommendations.map((p) => p.slug));
+    for (const { product } of scoredProducts) {
+      if (!usedSlugs.has(product.slug)) {
+        recommendations.push(product);
+        usedSlugs.add(product.slug);
+        if (recommendations.length >= count) break;
+      }
     }
   }
 

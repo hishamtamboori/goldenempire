@@ -83,18 +83,8 @@ function getVariantColorKeywords(label: string, stone?: string): string[] {
 function variantHasMatchingImages(variant: Variant): boolean {
   if (!variant.images || variant.images.length === 0) return false;
   
-  const keywords = getVariantColorKeywords(variant.label, variant.stone);
-  if (keywords.length === 0) return true; // No specific color keywords, assume it matches
-  
-  // Check if any image filename contains the color keywords
-  for (const img of variant.images) {
-    const src = img.src.toLowerCase();
-    for (const keyword of keywords) {
-      if (src.includes(keyword)) return true;
-    }
-  }
-  
-  return false;
+  // Trust the data: if images are explicitly assigned, they are valid
+  return true;
 }
 
 function getSwatchIconSrc(label: string): string | null {
@@ -149,12 +139,9 @@ export function SwatchSelector({
   const handleVariantChange = useCallback(
     (variant: Variant) => {
       setActiveVariant(variant);
-      const url = new URL(window.location.href);
-      url.searchParams.set("variant", variant.id);
-      router.push(url.toString(), { scroll: false });
       onChange?.(variant);
     },
-    [router, onChange]
+    [onChange]
   );
 
   const renderSwatchRow = (groupVariants: Variant[], groupType: string) => (
@@ -185,6 +172,7 @@ export function SwatchSelector({
             }}
             disabled={!hasMatchingImages}
             title={!hasMatchingImages ? `No image available for ${variant.label}` : undefined}
+            data-swatch-color={iconSrc ? "icon" : fallbackColor}
           >
             {iconSrc ? (
               <img
